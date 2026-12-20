@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana Piazza portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a digital marketing manager. Visitors see featured projects with links: an astrology web app, a WooCommerce e-commerce brand and a legal publisher, plus experience, skills, languages and contact details. Soft blush hero with an arched portrait photo and an illustrated phone mock-up, elegant serif headings and a mauve accent. Includes a beyond-work section on writing, mindfulness and speaking, and a list of education and certifications. Also known as a CV website, personal site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfc,#171214);--ink:light-dark(#2b2226,#f4ebe8);--mut:light-dark(#6e6266,#bfb2b5);
+--hero:light-dark(#f2e5df,#251c1f);--alt:light-dark(#faf5f2,#1e181a);--line:light-dark(#ece2de,#30272a);
+--acc:light-dark(#8c5568,#e3abba);--acc2:light-dark(#f7ecef,#33252a);--card:light-dark(#ffffff,#1f191b);--foot:light-dark(#3a2c31,#100c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .in{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.hero{background:var(--hero);padding-top:clamp(28px,4vw,60px);padding-bottom:clamp(56px,6vw,96px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,76px)}
+.hero .role{font-size:clamp(19px,2vw,22px);font-weight:500;margin:18px 0 14px;color:var(--acc)}
+.hero p{max-width:54ch;color:var(--mut);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--acc);color:light-dark(#fff,#1c1416)}
+.btn.o{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:var(--mut)}
+.ph{position:relative;margin:0 auto;max-width:430px;padding:0 0 0 56px}
+.ph img{display:block;width:100%;height:auto;border-radius:200px 200px 28px 28px;box-shadow:0 30px 60px light-dark(#8c556833,#00000088)}
+.ph .phone{position:absolute;left:0;bottom:-24px;width:34%;filter:drop-shadow(0 16px 24px #2b222655)}
+.badge{position:absolute;right:-8px;bottom:-22px;background:var(--card);color:var(--ink);border-radius:16px;padding:10px 16px;box-shadow:0 12px 28px #2b222622;display:grid;font-size:14px}
+.badge b{font-weight:600;font-size:15px}.badge span{color:var(--mut)}
+h2{font-size:clamp(34px,4vw,50px);margin-bottom:12px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 32px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{height:150px;display:grid;place-items:center}
+.card .top svg{height:108px;width:auto}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:27px}
+.card .tag{font-size:14px;color:var(--mut);margin:0}
+.card ul{margin:0;padding-left:18px;font-size:15.5px}
+.card li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px}
+.links a{color:var(--acc);min-height:32px;display:inline-flex;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:8px}
+.stat div{border-top:1px solid var(--acc);padding-top:14px}
+.stat b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,58px);line-height:1.1;color:var(--acc)}
+.stat span{font-size:15px;color:var(--mut)}
+.alt{background:var(--alt);border-block:1px solid var(--line)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border:0}
+.job time{color:var(--mut);font-size:15px;font-weight:500}
+.job h3{font-size:24px;margin-bottom:4px}
+.job .co{color:var(--acc);font-weight:600;font-size:15.5px}
+.job p{margin:8px 0 0;color:var(--mut);max-width:70ch}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.more article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.more svg{width:54px;height:54px;margin-bottom:12px}
+.more h3{font-size:25px;margin-bottom:8px}
+.more p{margin:0;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cols h3{font-size:24px;margin-bottom:12px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:8px 0;border-bottom:1px solid var(--line)}
+.lang li{display:flex;justify-content:space-between;gap:12px}
+.lang em{font-style:normal;color:var(--mut);text-align:end}
+footer{background:var(--foot);color:#f4ebe8}
+footer h2{color:#fff}
+footer p{color:#d9c9cc;max-width:60ch}
+footer .ct{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0 8px;font-size:17px}
+footer .ct a{color:#f2c6d1;font-weight:600}
+footer small{display:block;margin-top:34px;color:#b9a7ab;font-size:13px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .in,.work,.more{grid-template-columns:1fr}.stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ph .phone{width:27%;bottom:-44px}.ph{padding-left:40px}.job{grid-template-columns:1fr;gap:4px}nav a.h{display:none}.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="in"><b>Mariana Piazza</b><a class="h" href="#work">Work</a><a class="h" href="#experience">Experience</a><a class="h" href="#more">Beyond work</a><a class="h" href="#education">Education</a><a class="h" href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band">
+<div class="in">
+<div>
+<h1>Mariana Piazza</h1>
+<div class="role">Marketing Manager · B2B, email marketing &amp; lead generation</div>
+<p>I plan and run digital campaigns that turn attention into customers. Recently: remote marketing lead for a Spanish legal publisher, and founder of my own e-commerce brand, where I built the store, the web app and the email engine myself. Before marketing, 10+ years running logistics teams of up to 30 people, including at The Coca-Cola Company.</p>
+<div class="btns"><a class="btn" href="#work">See my work</a><a class="btn o" href="mailto:marianapiazza01@gmail.com">Email me</a></div>
+<div class="facts"><span>Montijo, Portugal</span><span>Spanish · Portuguese · English</span></div>
+</div>
+<div class="art">
+<figure class="ph"><img src="mariana.jpg" alt="Portrait of Mariana Piazza" width="498" height="647">
+<div class="badge"><b>Open to remote roles</b><span>EMEA · full-time</span></div>
+<svg class="phone" viewBox="0 0 160 300" role="img" aria-label="Agenda Cósmica app on a phone">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1430"/><stop offset="1" stop-color="#3a1d3f"/></linearGradient></defs>
+<rect width="160" height="300" rx="26" fill="#16121a"/>
+<rect x="8" y="8" width="144" height="284" rx="20" fill="url(#sky)"/>
+<rect x="58" y="14" width="44" height="8" rx="4" fill="#16121a"/>
+<text x="22" y="48" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#fff">Agenda Cósmica</text>
+<text x="22" y="62" font-family="Inter,sans-serif" font-size="9" fill="#d7c7e6">2027 · my web app</text>
+<circle cx="80" cy="110" r="30" fill="#f7ecd8"/><circle cx="72" cy="102" r="5" fill="#e6d6bb"/><circle cx="90" cy="118" r="7" fill="#e6d6bb"/>
+<circle cx="34" cy="80" r="1.6" fill="#fff"/><circle cx="128" cy="90" r="1.4" fill="#fff"/><circle cx="120" cy="140" r="1.8" fill="#fff"/>
+<g font-family="Inter,sans-serif" font-size="9" fill="#fff">
+<rect x="18" y="156" width="124" height="30" rx="8" fill="#ffffff1c"/><circle cx="32" cy="171" r="5" fill="#ff8f6b"/><text x="44" y="168">Feb 6</text><text x="44" y="180" fill="#d7c7e6">Annular solar eclipse</text>
+<rect x="18" y="192" width="124" height="30" rx="8" fill="#ffffff1c"/><circle cx="32" cy="207" r="5" fill="#f7ecd8"/><text x="44" y="204">Mercury Rx</text><text x="44" y="216" fill="#d7c7e6">Dates &amp; rituals</text>
+<rect x="18" y="228" width="124" height="30" rx="8" fill="#ffffff1c"/><circle cx="32" cy="243" r="5" fill="#9fb3ff"/><text x="44" y="240">My year</text><text x="44" y="252" fill="#d7c7e6">Personal forecast</text>
+</g>
+<rect x="18" y="266" width="124" height="18" rx="9" fill="#ff8f6b"/><text x="40" y="278" font-family="Inter,sans-serif" font-weight="600" font-size="9" fill="#2a0d12">Try free for 7 days</text>
+</svg>
+</figure>
+</div>
+</div>
+</header>
+
+<section class="band" id="work">
+<div class="in">
+<h2>Selected work</h2>
+<p class="lead">Live projects you can open. Each one combines strategy, content, email and the technical build behind it.</p>
+<div class="work" id="cards"></div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="in">
+<h2>In numbers</h2>
+<div class="stat">
+<div><b>+20%</b><span>engagement from multichannel campaigns at Colex / Iberley</span></div>
+<div><b>3+</b><span>years in digital marketing, fully remote</span></div>
+<div><b>30</b><span>people coordinated in my largest team</span></div>
+<div><b>3</b><span>working languages: ES, PT, EN</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="experience">
+<div class="in">
+<h2>Experience</h2>
+<p class="lead">From supply chains to customer journeys: the same focus on process, data and getting things delivered on time.</p>
+<div class="xp" id="xp"></div>
+</div>
+</section>
+
+<section class="band" id="more">
+<div class="in">
+<h2>Beyond work</h2>
+<p class="lead">What I bring to a team besides campaigns: calm, creativity and the habit of finishing what I start.</p>
+<div class="more">
+<article><svg viewBox="0 0 54 54"><path d="M6 12c9-3 15-2 21 3v30c-6-5-12-6-21-3z" fill="#8c5568"/><path d="M48 12c-9-3-15-2-21 3v30c6-5 12-6 21-3z" fill="#d9b3bf"/></svg><h3>Children's author</h3><p>I wrote and published <i>Abrazando monstruos</i>, a children's book available on Amazon. Writing for children taught me to explain big ideas simply, which is what good marketing does too.</p></article>
+<article><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#8c5568" stroke-width="2.5"/><circle cx="27" cy="27" r="13" fill="none" stroke="#d9b3bf" stroke-width="2.5"/><circle cx="27" cy="27" r="5" fill="#8c5568"/></svg><h3>Mindfulness &amp; emotional management</h3><p>Higher University Diploma from Centro Universitario La Salle (Universidad Autónoma de Madrid) and the European Institute of Positive Psychology, 2025. I stay calm under deadlines and help teams manage pressure, which matters more and more in remote, fast-moving work.</p></article>
+<article><svg viewBox="0 0 54 54"><rect x="8" y="14" width="38" height="26" rx="6" fill="#d9b3bf"/><path d="M20 40l-4 8M34 40l4 8" stroke="#8c5568" stroke-width="2.5" stroke-linecap="round"/><circle cx="27" cy="27" r="6" fill="#8c5568"/></svg><h3>Speaker</h3><p>Led the workshop <i>Tic-Tac, time to talk about working in social media</i> at the Universidad Nacional de Cuyo Educational Expo (2023), and spoke on foreign trade and entrepreneurship for the Government of Mendoza (2010).</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="education">
+<div class="in">
+<h2>Education &amp; certifications</h2>
+<p class="lead">University training across marketing, emotional management and international trade.</p>
+<div class="xp" id="edu"></div>
+</div>
+</section>
+
+<section class="band alt" id="skills">
+<div class="in cols">
+<div><h3>Marketing</h3><ul id="mk"></ul></div>
+<div><h3>Tools</h3><ul id="tl"></ul></div>
+<div><h3>AI</h3><ul id="ai"></ul></div>
+<div><h3>Languages</h3><ul class="lang">
+<li>Spanish <em>Native</em></li><li>Portuguese <em>Fluent (C1)</em></li><li>English <em>Professional</em></li>
+</ul></div>
+</div>
+</section>
+
+<footer class="band" id="contact">
+<div class="in">
+<h2>Let's talk</h2>
+<p>Looking for a marketing manager who can plan the campaign, write the emails and fix the landing page herself? I'm available for remote roles across EMEA.</p>
+<div class="ct">
+<a href="mailto:marianapiazza01@gmail.com">marianapiazza01@gmail.com</a>
+<a href="https://wa.me/351917326624">+351 917 326 624</a>
+</div>
+<small>© 2026 Mariana Piazza · Montijo, Portugal</small>
+</div>
+</footer>
+
+<script>
+{
+const ic={
+moon:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#f7ecd8"/><circle cx="78" cy="48" r="38" fill="#2a1a3a"/><circle cx="24" cy="30" r="2" fill="#fff"/><circle cx="100" cy="96" r="2.5" fill="#fff"/></svg>',
+shop:'<img src="dc-logo.png" alt="Destino Cósmico logo" style="width:78%;max-width:300px;height:auto">',
+book:'<svg viewBox="0 0 120 120"><path d="M14 28c18-6 32-4 46 6v66c-14-10-28-12-46-6z" fill="#3d4a6b"/><path d="M106 28c-18-6-32-4-46 6v66c14-10 28-12 46-6z" fill="#8c5568"/></svg>'};
+const work=[
+{bg:'#3b3048',i:'moon',t:'Agenda Cósmica 2027',g:'Subscription web app · product launch',
+b:['Built and launched an installable astrology planner (PWA) that works offline, in Spanish and Portuguese','Designed the pricing: 7-day free trial, two one-off plans and a monthly VIP subscription, with a presale offer','Wrote SEO landing pages (lunar calendar, Mercury retrograde 2027) to capture organic search traffic'],
+c:['Product marketing','Pricing','SEO','Web app'],
+l:[['Open the app','https://agendaastral.destinocosmico.com/'],['Lunar calendar page','https://agendaastral.destinocosmico.com/calendario-lunar-2027']]},
+{bg:'#efe8db',i:'shop',t:'Destino Cósmico',g:'Founder · e-commerce brand, PT & BR',
+b:['Built the WordPress + WooCommerce store: digital products, booked live sessions and a VIP membership','Run email marketing with Brevo and branded transactional emails','Lead Instagram growth and paid social for Portugal and Brazil'],
+c:['E-commerce','Email marketing','Brevo','Paid social'],
+l:[['Visit the site','https://www.destinocosmico.com/'],['Instagram','https://www.instagram.com/somos_destinocosmico/']]},
+{bg:'#e3e6ef',i:'book',t:'Colex / Iberley',g:'Marketing manager · legal publishing, Spain',
+b:['Planned multichannel campaigns for a publisher serving legal professionals and students','Managed email campaigns and social channels for professional audiences','Measured results in Google Analytics and optimised for engagement (+20%)'],
+c:['B2B','Email campaigns','Analytics','Content'],
+l:[['Colex','https://www.colex.es/'],['Iberley','https://www.iberley.es/']]}];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('cards').innerHTML=work.map(w=>`<article class="card"><div class="top" style="background:${w.bg}">${ic[w.i]}</div><div class="body"><h3>${esc(w.t)}</h3><p class="tag">${esc(w.g)}</p><ul>${w.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${w.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links">${w.l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</div></div></article>`).join('');
+const xp=[
+['Jun 2026 – Present','Founder & Digital Marketing Lead','Destino Cósmico · Remote','E-commerce brand with digital products, live sessions and a subscription web app. Store build, Brevo email marketing, Instagram growth and paid social.'],
+['Freelance','Founder · Digital Marketing','Digital Soul AI · Remote','Set up my own digital marketing studio offering social media management and AI-assisted content. Worked as community manager for a client company: content planning, posting and audience engagement.'],
+['Dec 2023 – Dec 2025','Marketing Manager','Editorial Colex / Iberley · Spain, remote','Multichannel campaigns, email marketing, social media, web banners and Google Analytics reporting for a legal publisher. +20% engagement.'],
+['Aug 2023 – Dec 2025','Front-End & Digital Marketing Tutor','Potrero Digital · Argentina, remote','Taught digital marketing strategy and front-end development to international students.'],
+['Feb 2022 – Nov 2023','Content Moderator','Conectys · Lisbon, remote','Applied platform policies to user content for a global social network.'],
+['Apr 2019 – Mar 2022','Head of Logistics','Humana ONG · Alcochete, Portugal','Led a team of 20: transport planning, route optimisation, inventory, purchasing and suppliers.'],
+['Earlier','Logistics Administrator','The Coca-Cola Company · Mendoza, Argentina','Coordinated a team of 30 across warehouse receiving and inventory control.']];
+document.getElementById('xp').innerHTML=xp.map(([d,r,c,p])=>`<div class="job"><time>${d}</time><div><h3>${r}</h3><div class="co">${c}</div><p>${p}</p></div></div>`).join('');
+const edu=[
+['2025','Diploma in Customs Management','Universidad Tecnológica Nacional (UTN) · 150 hours','Customs procedures and international trade operations, building on my logistics background.'],
+['2025','Higher University Diploma in Mindfulness & Emotional Management','Centro Universitario La Salle (Universidad Autónoma de Madrid) · Instituto Europeo de Psicología Positiva',''],
+['2023','Micro-credential: Digital Marketing for Entrepreneurs & Freelancers','Universidad Nacional de Cuyo · 121 hours','Community and content management, social media and Google advertising.'],
+['2023','Entrepreneurial Profile & Business Model Development','Universidad Nacional de Cuyo · 32 hours',''],
+['2014','Degree in Logistics & Transport, with honors','Universidad Nacional de Cuyo','']];
+document.getElementById('edu').innerHTML=edu.map(([d,r,c,p])=>`<div class="job"><time>${d}</time><div><h3>${r}</h3><div class="co">${c}</div>${p?`<p>${p}</p>`:''}</div></div>`).join('');
+const li=(id,a)=>document.getElementById(id).innerHTML=a.map(x=>`<li>${x}</li>`).join('');
+li('mk',['B2B marketing &amp; lead generation','Email marketing &amp; automation','Multichannel campaigns','SEO &amp; content marketing','Paid social &amp; Google Ads','Events &amp; public speaking']);
+li('tl',['Google Analytics','Brevo','WordPress &amp; WooCommerce','Meta Ads · Google Ads','Canva','CapCut · Edits','HTML &amp; CSS']);
+li('ai',['Claude','ChatGPT','AI-assisted web building','AI content &amp; campaign workflows']);
+}
+</script>
+</body>
+</html>
